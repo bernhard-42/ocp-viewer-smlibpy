@@ -1,3 +1,9 @@
+## v0.1.2 (2026-12-01)
+
+**Changes**
+
+- Depends on `ocp-viewer-core>=1.2.0,<1.4.0` (was `>=1.2.0,<1.3.0`), so the plugin installs beside OCP CAD Viewer 4.4.0 and ocp_viewer 1.4.0, which need ocp-viewer-core 1.3, as well as beside the earlier viewers. Nothing else changes
+
 ## v0.1.1 (2026-11-21)
 
 **Fixes**

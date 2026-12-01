@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ocp-viewer-smlibpy"
-version = "0.1.1"
+version = "0.1.2"
 authors = [{ name = "Bernhard Walter", email = "b_walter@arcor.de" }]
 description = "Show smlibpy (SMLib) objects in the OCP CAD Viewer: the smlib kernel plugin for ocp-tessellate"
 readme = "README.md"
@@ -22,8 +22,9 @@ dependencies = [
     "ocp-tessellate>=3.7.0,<3.8.0",
     # the viewers' show and show_all take this kernel's objects, and
     # ocp_viewer_core.backend.register_plugin and its entry point group came with 1.2;
-    # capped like the viewers, major.minor is the core's contract
-    "ocp-viewer-core>=1.2.0,<1.3.0",
+    # 1.3 changed neither (it added the agents' MCP server), so both minors are allowed:
+    # the plugin installs beside the viewers of either. Capped at the next untested minor
+    "ocp-viewer-core>=1.2.0,<1.4.0",
     "smlibpy>=0.6.2",
     "numpy>=2.0",
 ]
@@ -60,7 +61,7 @@ combine-as-imports = true
 # bump-my-version settings
 
 [tool.bumpversion]
-current_version = "0.1.1"
+current_version = "0.1.2"
 commit = false
 tag = false
 parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)(?P<release>\\d*)(?P<build>\\d*)"
